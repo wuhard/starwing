@@ -1,0 +1,98 @@
+<html>
+
+<title>game</title>
+
+<head>
+    <meta charset='utf-8' />
+    <meta name='renderer' content='webkit' />
+    <meta name='viewport'
+        content='width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no' />
+    <meta name='apple-mobile-web-app-capable' content='yes' />
+    <meta name='full-screen' content='true' />
+    <meta name='x5-fullscreen' content='true' />
+    <meta name='360-fullscreen' content='true' />
+    <meta name='laya' screenorientation='landscape' />
+    <meta http-equiv='expires' content='0' />
+    <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1' />
+    <meta http-equiv='expires' content='0' />
+    <meta http-equiv='Cache-Control' content='no-siteapp' />
+
+
+
+    <!-- <script src="//cdn.jsdelivr.net/npm/eruda"></script> -->
+    <script type="text/javascript">
+        function appendScript(url) {
+            var script = document.createElement("script");
+            script.async = false;
+            script.src = url;
+            document.head.appendChild(script);
+        }
+    </script>
+
+    <!-- 修复google错误 -->
+    <style type="text/css">
+        html {
+            touch-action: none
+        }
+
+        body {
+            cursor: default
+        }
+
+        html,
+        body {
+            padding: 0;
+            border: 0;
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+	<script src="./games/sdk/AdsSDK.js"></script>
+	<script>
+		  const h5_sdk = new AdsSDK();
+	</script>
+    <div id="moregame" style="display:none;"></div>
+
+    <script type="text/javascript">
+
+        window.selectedPlane = -1;
+
+        function loadLib(url, callback) {
+            var script = document.createElement("script");
+            script.async = false;
+            script.src = url;
+            script.addEventListener('load', function () {
+                script.parentNode.removeChild(script);
+                script.removeEventListener('load', arguments.callee, false);
+                callback && callback();
+            }, false);
+            document.body.appendChild(script);
+        }
+
+
+        // var gameConfig = parent.window.gameConfig;
+
+        if (parent.window.isLoadInIn) {
+            loadLib("./Road_Cross/sdk/ADManage_2028.js") //gameConfig["ADManage"]
+            loadLib("./Road_Cross/sdk/platform.js")
+            window.isXiazaiComplete = true;
+            window.fileObj = {};
+            loadLib("index.js");
+
+        } else {
+            loadLib("./Road_Cross/sdk/ADManage_2028.js")
+            loadLib("./Road_Cross/sdk/platform.js")
+            window.isXiazaiComplete = true;
+            window.fileObj = {};
+            loadLib("index.js");
+
+        }
+    </script>
+
+</body>
+
+</html>
